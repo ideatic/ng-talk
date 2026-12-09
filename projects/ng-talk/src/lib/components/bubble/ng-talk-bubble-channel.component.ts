@@ -9,7 +9,6 @@ import {
   effect,
   ElementRef,
   forwardRef,
-  HostListener,
   inject,
   InjectionToken,
   Input,
@@ -46,6 +45,11 @@ export const BUBBLE_CHANNEL_CONFIG = new InjectionToken<BubbleChannelConfig>(
 
 @Component({
   selector: 'channel-bubble',
+  host: {
+    '(window:resize)': 'onResized()',
+    '(window:deviceorientation)': 'onResized()',
+    '(window:scroll)': 'onResized()'
+  },
 
   // https://dev.to/loukaskotas/the-power-of-forwardref-to-fix-circular-dependencies-in-angular-337k
   imports: [forwardRef(() => NgTalkChannelComponent), DecimalPipe, CdkDrag],
@@ -316,9 +320,6 @@ export class NgTalkBubbleChannelComponent {
     setTimeout(() => this.selfRef().destroy(), 250);
   }
 
-  @HostListener('window:resize')
-  @HostListener('window:deviceorientation')
-  @HostListener('window:scroll')
   protected onResized() {
     const containerHeight = this._container.clientHeight;
     const bubbleSize = this._bubbleElement().nativeElement.offsetWidth;
