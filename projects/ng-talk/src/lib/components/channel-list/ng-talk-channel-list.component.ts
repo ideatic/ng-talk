@@ -32,7 +32,7 @@ import { MessageLoadingMethod, NgTalkSettings } from '../ng-talk-settings';
 })
 export class NgTalkChannelListComponent implements OnInit {
   // Deps
-  private readonly _host = inject(ElementRef<HTMLElement>);
+  private readonly _host = inject(ElementRef<HTMLElement>).nativeElement;
 
   // Bindings
   public readonly user = input<ChatUser>();
@@ -144,7 +144,7 @@ export class NgTalkChannelListComponent implements OnInit {
   }
 
   protected onResized() {
-    this.displayMode.set(this._host.nativeElement.clientWidth < this.settings().mobileBreakpoint ? 'mobile' : 'desktop');
+    this.displayMode.set(this._host.clientWidth < this.settings().mobileBreakpoint ? 'mobile' : 'desktop');
   }
 
   protected inViewportChangedChannel(channel: ChatChannel, isVisible: boolean) {

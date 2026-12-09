@@ -33,7 +33,7 @@ import {
 })
 export class InViewportDirective implements OnDestroy, OnInit {
   // Deps
-  private _host = inject(ElementRef);
+  private _host = inject(ElementRef).nativeElement;
   private _window = inject(Window);
 
   // Bindings
@@ -54,7 +54,7 @@ export class InViewportDirective implements OnDestroy, OnInit {
           this.inViewportOptions()
         );
 
-        this.observer.observe(this._host.nativeElement);
+        this.observer.observe(this._host);
       };
 
       const inViewportOptions = this.inViewportOptions();
@@ -70,7 +70,7 @@ export class InViewportDirective implements OnDestroy, OnInit {
   }
 
   public ngOnDestroy() {
-    this.observer?.unobserve(this._host.nativeElement);
+    this.observer?.unobserve(this._host);
   }
 
   protected intersectionObserverCallback(entries: IntersectionObserverEntry[]) {

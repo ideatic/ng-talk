@@ -102,7 +102,7 @@ export const BUBBLE_CHANNEL_CONFIG = new InjectionToken<BubbleChannelConfig>(
 })
 export class NgTalkBubbleChannelComponent {
   // Deps
-  private readonly _host = inject(ElementRef<HTMLElement>);
+  private readonly _host = inject(ElementRef<HTMLElement>).nativeElement;
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _overlayContainer = inject(OverlayContainer);
 
@@ -357,7 +357,7 @@ export class NgTalkBubbleChannelComponent {
     }
 
     const insideClick =
-      ($event && this._host?.nativeElement.contains($event.target)) ||
+      ($event && this._host.contains($event.target)) ||
       // Click en un menú
       this._overlayContainer.getContainerElement()?.contains($event.target);
 

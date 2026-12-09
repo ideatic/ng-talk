@@ -67,7 +67,7 @@ import { NgTalkChannelMessageRefComponent } from './ref/ng-talk-channel-message-
 export class NgTalkChannelMessageComponent {
   // Deps
   protected readonly chat = inject(NgTalkChannelComponent);
-  private readonly _host = inject(ElementRef<HTMLElement>);
+  private readonly _host = inject(ElementRef<HTMLElement>).nativeElement;
   private readonly _destroyRef = inject(DestroyRef);
 
   // Bindings
@@ -96,7 +96,7 @@ export class NgTalkChannelMessageComponent {
   protected readonly MessageType = ChatMessageType;
 
   public highlight() {
-    this._host.nativeElement.scrollIntoView();
+    this._host.scrollIntoView();
     this.highlighted.set(true);
     setTimeout(() => this.highlighted.set(false), 1000);
   }
@@ -106,7 +106,7 @@ export class NgTalkChannelMessageComponent {
   constructor() {
     // Pulsación larga: abre el menú de acciones si no se suelta ni se mueve el dedo en 1s
     const abort = new AbortController();
-    const element: HTMLElement = this._host.nativeElement;
+    const element: HTMLElement = this._host;
     const options = { passive: true, signal: abort.signal };
 
     element.addEventListener('touchstart', () => this._onTouchStart(), options);
