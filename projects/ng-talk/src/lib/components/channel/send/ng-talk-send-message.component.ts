@@ -135,12 +135,15 @@ import { NgTalkSendGifComponent } from './gif/ng-talk-send-gif.component';
   styleUrl: 'ng-talk-send-message.component.less'
 })
 export class NgTalkSendMessageComponent {
+  // Deps
   protected readonly chat = inject(NgTalkChannelComponent);
 
+  // Bindings
   private readonly _textInput = viewChild('textInput', {
     read: ElementRef<HTMLInputElement>
   });
 
+  // State
   protected newMessage = '';
   protected mediaSelector: string = null;
 

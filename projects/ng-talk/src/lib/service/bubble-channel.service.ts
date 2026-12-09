@@ -20,7 +20,7 @@ export class BubbleChannelService {
   private static readonly _activeInstances = signal<BubbleChannelRef[]>([]);
 
   // Deps
-  private _injector = inject(Injector);
+  private readonly _injector = inject(Injector);
 
   public get activeChannels(): ChatChannel[] {
     return BubbleChannelService._activeInstances().map(ref => ref.channel);

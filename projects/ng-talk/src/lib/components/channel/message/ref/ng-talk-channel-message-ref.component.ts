@@ -33,5 +33,6 @@ import { NgTalkChannelMessageBodyComponent } from '../body/ng-talk-channel-messa
   `
 })
 export class NgTalkChannelMessageRefComponent {
+  // Bindings
   public readonly message = input<ChatMessage>();
 }

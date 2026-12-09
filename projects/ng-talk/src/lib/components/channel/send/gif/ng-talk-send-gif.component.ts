@@ -66,7 +66,7 @@ import { NgTalkChannelComponent } from '../../ng-talk-channel.component';
       }
     </div>
     <div class="gif-list">
-      @for (gif of gifs.value(); track gif) {
+      @for (gif of gifsResource.value(); track gif) {
         <span style="text-align: center" (click)="onGifSelected(gif)"><img loading="lazy" [src]="gif | fn: getGifURL : false" /></span>
       }
     </div>
@@ -110,7 +110,7 @@ export class NgTalkSendGifComponent {
   protected readonly searchQuery = signal('');
   protected readonly debouncedSearchQuery = debounced(this.searchQuery, 500);
 
-  protected readonly gifs = resource({
+  protected readonly gifsResource = resource({
     params: () => {
       const settings = this.chat.settings();
       const query = this.debouncedSearchQuery.value();

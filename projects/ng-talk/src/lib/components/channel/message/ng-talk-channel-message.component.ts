@@ -12,7 +12,7 @@ import { NgTalkChannelMessageRefComponent } from './ref/ng-talk-channel-message-
   selector: 'ng-talk-channel-message',
   imports: [DatePipe, NgTalkChannelMessageRefComponent, NgTalkChannelMessageBodyComponent, MatMenuTrigger, MatMenu, MatMenuContent, MatMenuItem],
   host: {
-    '[class]': '_className()'
+    '[class]': 'className()'
   },
   template: `
     @if (chat.settings().showAvatars && showAuthor()) {
@@ -68,7 +68,6 @@ export class NgTalkChannelMessageComponent {
   // Deps
   protected readonly chat = inject(NgTalkChannelComponent);
   private readonly _host = inject(ElementRef<HTMLElement>).nativeElement;
-  private readonly _destroyRef = inject(DestroyRef);
 
   // Bindings
   public readonly message = input<ChatMessage>();
@@ -81,7 +80,7 @@ export class NgTalkChannelMessageComponent {
     return !prevMessage || prevMessage.from().id != this.message().from().id || !isSameDay(prevMessage.date, this.message().date);
   });
 
-  protected readonly _className = computed(() => {
+  protected readonly className = computed(() => {
     const settings = this.chat.settings();
     return (
       settings.messageClass +
@@ -104,6 +103,8 @@ export class NgTalkChannelMessageComponent {
   private _showTimeout: ReturnType<typeof setTimeout>;
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
+
     // Pulsación larga: abre el menú de acciones si no se suelta ni se mueve el dedo en 1s
     const abort = new AbortController();
     const element: HTMLElement = this._host;
@@ -114,7 +115,7 @@ export class NgTalkChannelMessageComponent {
     element.addEventListener('touchmove', () => this._cancelLongPress(), options);
 
     // Sin esto el menú se abre sobre un inyector ya destruido (NG0911) si el mensaje desaparece antes de 1s
-    this._destroyRef.onDestroy(() => {
+    destroyRef.onDestroy(() => {
       this._cancelLongPress();
       abort.abort();
     });

@@ -33,8 +33,8 @@ import {
 })
 export class InViewportDirective implements OnDestroy, OnInit {
   // Deps
-  private _host = inject(ElementRef).nativeElement;
-  private _window = inject(Window);
+  private readonly _host = inject(ElementRef).nativeElement;
+  private readonly _window = inject(Window);
 
   // Bindings
   public readonly inViewportOptions = input<

@@ -30,8 +30,8 @@ import {NgTalkChannelMessageWritingComponent} from "./ng-talk-channel-message-wr
 })
 export class NgTalkChannelMessageBodyComponent {
   // Deps
-  private _chat = inject(NgTalkChannelComponent);
-  private _autoLinker = inject(AutoLinkerService);
+  private readonly _chat = inject(NgTalkChannelComponent);
+  private readonly _autoLinker = inject(AutoLinkerService);
 
   // Bindings
   @Input() public message: ChatMessage;
