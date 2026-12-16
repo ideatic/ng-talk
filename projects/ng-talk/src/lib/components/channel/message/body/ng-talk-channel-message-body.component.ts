@@ -45,8 +45,7 @@ export class NgTalkChannelMessageBodyComponent {
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+      .replace(/"/g, '&quot;');
     if (this._chat.settings().autoLinks) {
       if (typeof this._chat.settings().autoLinks === 'object') {
         content = (this._chat.settings().autoLinks as Autolinker).link(content);
