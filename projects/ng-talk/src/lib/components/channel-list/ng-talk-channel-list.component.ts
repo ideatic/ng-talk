@@ -157,6 +157,7 @@ export class NgTalkChannelListComponent implements OnInit {
     if (!query || !channels) {
       return channels;
     }
-    return channels.filter(c => c.name.toLocaleLowerCase().indexOf(query) >= 0);
+    const search = query.toLocaleLowerCase();
+    return channels.filter(c => c.name.toLocaleLowerCase().includes(search));
   }
 }
